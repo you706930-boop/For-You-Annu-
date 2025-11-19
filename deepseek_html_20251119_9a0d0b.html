@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রিয় অনূ - For My Amazing Friend Anuuu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s, transform 1s;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            display: none;
+        }
+        
+        .page.active {
+            opacity: 1;
+            transform: translateY(0);
+            display: flex;
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            color: #6a5acd;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #9370db;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #ff6b6b;
+        }
+        
+        p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .bengali-text {
+            font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 500;
+        }
+        
+        .math-problem {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+            max-width: 500px;
+        }
+        
+        .math-problem p {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        input {
+            padding: 0.8rem 1.2rem;
+            font-size: 1.2rem;
+            border: 2px solid #9370db;
+            border-radius: 8px;
+            width: 100%;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        button {
+            background: #9370db;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        
+        button:hover {
+            background: #6a5acd;
+            transform: translateY(-2px);
+        }
+        
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .surprise-message {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+            max-width: 700px;
+            display: none;
+        }
+        
+        .surprise-message.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+        
+        .poem {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        .letter {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            text-align: left;
+            position: relative;
+        }
+        
+        .letter:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .letter-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .signature {
+            margin-top: 2rem;
+            font-style: italic;
+            text-align: right;
+        }
+        
+        .navigation {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .heart {
+            color: #ff6b6b;
+            font-size: 2rem;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .progress-bar {
+            width: 80%;
+            max-width: 500px;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .flower {
+            font-size: 2.5rem;
+            margin: 0 0.5rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .special-title {
+            font-size: 2rem;
+            color: #ff6b6b;
+            margin-bottom: 1.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.6rem; }
+            p { font-size: 1.2rem; }
+            .letter { padding: 2rem; }
+            .poem { font-size: 1.2rem; }
+            .special-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Welcome -->
+    <div class="page active" id="page1">
+        <h1>প্রিয় অনূ! <span class="heart">♥</span></h1>
+        <p class="bengali-text">তোমার জন্য তৈরি করা এই বিশেষ ওয়েবসাইটে স্বাগতম!</p>
+        <p class="bengali-text">সকল সুরপ্রাইজ আনলক করতে তোমাকে কিছু সহজ গণিতের সমস্যা সমাধান করতে হবে।</p>
+        <p class="bengali-text">এই মজার যাত্রা শুরু করতে প্রস্তুত?</p>
+        <div class="progress-bar">
+            <div class="progress" style="width: 16.66%"></div>
+        </div>
+        <button onclick="showPage(2)">চলো শুরু করি!</button>
+    </div>
+    
+    <!-- Page 2: First Math Problem -->
+    <div class="page" id="page2">
+        <h2>প্রথম চ্যালেঞ্জ!</h2>
+        <p class="bengali-text">চলো সহজ কিছু দিয়ে শুরু করি...</p>
+        <div class="math-problem">
+            <p>১৫ + ৭ = কত?</p>
+            <input type="number" id="answer1" placeholder="উত্তর লিখুন">
+            <button onclick="checkAnswer(1, 22)">উত্তর চেক করুন</button>
+        </div>
+        <div class="surprise-message" id="message1">
+            <div class="special-title">This is for you my lovely ANNUUUU ❤️‍🩹</div>
+            <div class="poem bengali-text">
+                <span class="flower">🌺</span><br>
+                "তোমার হাসিতে ফোটে যেন শ্যামল বসন্ত,<br>
+                জীবন-সাগরে তুমি অনূ, আমার আনন্দ।<br>
+                চাঁদের আলোয় যেমন জ্বলে রাতের আঁধার,<br>
+                তেমনি আমার জীবনে তুমি এক তারা অপার।"<br>
+                <span class="flower">🌺</span>
+            </div>
+        </div>
+        <div class="progress-bar">
+            <div class="progress" style="width: 33.33%"></div>
+        </div>
+        <div class="navigation">
+            <button onclick="showPage(1)">পিছনে</button>
+            <button onclick="showPage(3)" id="next2" disabled>পরবর্তী</button>
+        </div>
+    </div>
+    
+    <!-- Page 3: Second Math Problem -->
+    <div class="page" id="page3">
+        <h2>দ্বিতীয় চ্যালেঞ্জ!</h2>
+        <p class="bengali-text">তুমি দারুণ করছ! চলো আরেকটা চেষ্টা করি...</p>
+        <div class="math-problem">
+            <p>৯ × ৬ = কত?</p>
+            <input type="number" id="answer2" placeholder="উত্তর লিখুন">
+            <button onclick="checkAnswer(2, 54)">উত্তর চেক করুন</button>
+        </div>
+        <div class="surprise-message" id="message2">
+            <div class="special-title">This is for you my lovely ANNUUUU ❤️‍🩹</div>
+            <div class="poem bengali-text">
+                <span class="flower">🌼</span><br>
+                "তোমার ভালোবাসা নদীর স্রোতের মত বয়ে,<br>
+                হৃদয়ে জমা হয় স্মৃতির সব অমৃত হয়ে।<br>
+                প্রতিটি মুহূর্তে তুমি দাও নতুন প্রাণ,<br>
+                অনূ, তোমার সাথে আমার এই অমলিন মান।"<br>
+                <span class="flower">🌼</span>
+            </div>
+        </div>
+        <div class="progress-bar">
+            <div class="progress" style="width: 50%"></div>
+        </div>
+        <div class="navigation">
+            <button onclick="showPage(2)">পিছনে</button>
+            <button onclick="showPage(4)" id="next3" disabled>পরবর্তী</button>
+        </div>
+    </div>
+    
+    <!-- Page 4: Third Math Problem -->
+    <div class="page" id="page4">
+        <h2>তৃতীয় চ্যালেঞ্জ!</h2>
+        <p class="bengali-text">প্রায় শেষ! শুধু আরেকটা গণিতের সমস্যা...</p>
+        <div class="math-problem">
+            <p>৭২ ÷ ৮ = কত?</p>
+            <input type="number" id="answer3" placeholder="উত্তর লিখুন">
+            <button onclick="checkAnswer(3, 9)">উত্তর চেক করুন</button>
+        </div>
+        <div class="surprise-message" id="message3">
+            <div class="special-title">This is for you my lovely ANNUUUU ❤️‍🩹</div>
+            <div class="poem bengali-text">
+                <span class="flower">🌸</span><br>
+                "তুমি যেন ফুলের গন্ধে ভরা একটি বাগান,<br>
+                জীবনের প্রতিটি পাতায় তুমি সোনার ছাঁদান।<br>
+                তোমার বন্ধুত্ব আমার জীবনের শ্রেষ্ঠ দান,<br>
+                অনূ, তুমি থাকবে sempre আমার প্রাণ।"<br>
+                <span class="flower">🌸</span>
+            </div>
+        </div>
+        <div class="progress-bar">
+            <div class="progress" style="width: 66.66%"></div>
+        </div>
+        <div class="navigation">
+            <button onclick="showPage(3)">পিছনে</button>
+            <button onclick="showPage(5)" id="next4" disabled>পরবর্তী</button>
+        </div>
+    </div>
+    
+    <!-- Page 5: Final Surprise -->
+    <div class="page" id="page5">
+        <h2>চূড়ান্ত চ্যালেঞ্জ!</h2>
+        <p class="bengali-text">শেষটা! এটি বিশেষ কিছু আনলক করবে...</p>
+        <div class="math-problem">
+            <p>২৫ - ১৩ = কত?</p>
+            <input type="number" id="answer4" placeholder="উত্তর লিখুন">
+            <button onclick="checkAnswer(4, 12)">উত্তর চেক করুন</button>
+        </div>
+        <div class="surprise-message" id="message4">
+            <div class="special-title">This is for you my lovely ANNUUUU ❤️‍🩹</div>
+            <div class="poem bengali-text">
+                <span class="flower">💮</span><br>
+                "জীবনের পথে হাঁটতে গিয়ে পেয়েছি তোমায়,<br>
+                সত্যিকারের বন্ধু হিসেবে পেয়েছি তোমায়।<br>
+                এই সম্পর্কের মূল্য আমার কাছে অপরিসীম,<br>
+                অনূ, তুমি আমার জীবনের একটি অমূল্য সীম।"<br>
+                <span class="flower">💮</span>
+            </div>
+            <p class="bengali-text" style="margin-top: 1rem;">তুমি করে ফেলেছ! তুমি চূড়ান্ত সুরপ্রাইজ আনলক করেছ - শুধু তোমার জন্য একটি বিশেষ বন্ধুত্ব চিঠি! 🎉</p>
+            <p class="bengali-text">নিচের বাটনে ক্লিক করে এটি পড়ো!</p>
+        </div>
+        <div class="progress-bar">
+            <div class="progress" style="width: 83.33%"></div>
+        </div>
+        <div class="navigation">
+            <button onclick="showPage(4)">পিছনে</button>
+            <button onclick="showPage(6)" id="next5" disabled>চিঠিটি পড়ুন</button>
+        </div>
+    </div>
+    
+    <!-- Page 6: Friendship Letter -->
+    <div class="page" id="page6">
+        <h1>তোমার জন্য একটি বিশেষ চিঠি <span class="heart">♥</span></h1>
+        <div class="letter">
+            <div class="letter-content bengali-text">
+                <p>প্রিয়তমা অনূ,</p>
+                
+                <p>আমি এই বিশেষ সুযোগটি কাজে লাগিয়ে তোমাকে বলতে চাই যে তোমার বন্ধুত্ব আমার কাছে কতটা গুরুত্বপূর্ণ। আমরা যখন প্রথম দেখা করি, তখনই আমি বুঝতে পেরেছিলাম যে তোমার মধ্যে কিছু বিশেষ আছে।</p>
+                
+                <p>তোমার হাসি সংক্রামক, তোমার দয়া সীমাহীন, এবং তোমার উপস্থিতি প্রতিটি দিনকে উজ্জ্বল করে তোলে। তোমার আশেপাশের সবাইকে সেই আনন্দ দিতে ছোট জিনিসগুলিতে আনন্দ খুঁজে পাওয়ার এই অবিশ্বাস্য ক্ষমতা তোমার আছে।</p>
+                
+                <p>আমি আমাদের কথোপকথনগুলিকে লালন করি - গভীরগুলি যা ঘন্টার পর ঘন্টা চলে এবং মজারগুলি যা আমাদের পেটে ব্যথা না হওয়া পর্যন্ত হাসায়। আমি তোমার শক্তি, তোমার বুদ্ধিমত্তা এবং বিশ্বকে দেখার তোমার সুন্দর উপায়কে প্রশংসা করি।</p>
+                
+                <p>তুমি কঠিন সময়ে আমার পাশে ছিলে, দ্বিধা না করে সমর্থন দিয়েছ, এবং খুশির মুহুর্তগুলিতে আমার সাথে উদযাপন করেছ। সেই ধরনের বন্ধুত্ব বিরল এবং মূল্যবান।</p>
+                
+                <p>আমি আশা করি তুমি সবসময় জানবে যে তুমি কতটা আশ্চর্যজনক। কখনো তোমার মূল্য বা তোমার ক্ষমতা নিয়ে সন্দেহ করো না। তুমি তোমার মন যা স্থির করবে তা অর্জন করতে পারবে, এবং আমি সর্বদা এখানে থেকে তোমাকে উৎসাহিত করব।</p>
+                
+                <p>তোমার হওয়ার জন্য ধন্যবাদ - খাঁটি, চমৎকার, এবং অপরিবর্তনীয়। আমাদের বন্ধুত্ব আমার জীবনের অন্যতম সর্বশ্রেষ্ঠ আশীর্বাদ।</p>
+                
+                <p>আমার সমস্ত ভালবাসা এবং শ্রদ্ধা সহ,</p>
+                
+                <p class="signature">তোমার চিরকালের বন্ধু</p>
+            </div>
+        </div>
+        <div class="progress-bar">
+            <div class="progress" style="width: 100%"></div>
+        </div>
+        <button onclick="createConfetti()">আমাদের বন্ধুত্ব উদযাপন করি!</button>
+    </div>
+
+    <script>
+        // Page navigation
+        function showPage(pageNumber) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(`page${pageNumber}`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Check math answers
+        function checkAnswer(problemNumber, correctAnswer) {
+            const userAnswer = parseInt(document.getElementById(`answer${problemNumber}`).value);
+            const message = document.getElementById(`message${problemNumber}`);
+            const nextButton = document.getElementById(`next${problemNumber + 1}`);
+            
+            if (userAnswer === correctAnswer) {
+                message.classList.add('active');
+                if (nextButton) {
+                    nextButton.disabled = false;
+                }
+                
+                // Create celebration effect
+                createConfetti();
+                
+                // Auto navigate to next page after 5 seconds
+                setTimeout(() => {
+                    if (problemNumber < 5) {
+                        showPage(problemNumber + 1);
+                    }
+                }, 5000);
+            } else {
+                alert("এটা ঠিক নয়। আবার চেষ্টা করো!");
+            }
+        }
+        
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+        
+        // Add some initial confetti on page load
+        window.onload = function() {
+            setTimeout(createConfetti, 1000);
+        };
+    </script>
+</body>
+</html>
